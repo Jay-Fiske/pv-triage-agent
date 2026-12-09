@@ -1,0 +1,27 @@
+{
+  "Cardiolex": {
+    "therapeutic_area": "Cardiovascular",
+    "indication": "Hypertension",
+    "listed_adverse_events": ["dizziness", "headache", "dry cough", "fatigue", "hyperkalaemia", "hypotension"]
+  },
+  "Glucorin": {
+    "therapeutic_area": "Metabolic",
+    "indication": "Type 2 diabetes",
+    "listed_adverse_events": ["nausea", "diarrhoea", "abdominal pain", "hypoglycaemia", "lactic acidosis", "vitamin B12 deficiency"]
+  },
+  "Neurovane": {
+    "therapeutic_area": "Neuroscience",
+    "indication": "Epilepsy",
+    "listed_adverse_events": ["drowsiness", "dizziness", "blurred vision", "rash", "Stevens-Johnson syndrome", "weight gain"]
+  },
+  "Immunexa": {
+    "therapeutic_area": "Immunology",
+    "indication": "Rheumatoid arthritis",
+    "listed_adverse_events": ["injection site reaction", "upper respiratory tract infection", "headache", "serious infections", "elevated liver enzymes"]
+  },
+  "Oncotrel": {
+    "therapeutic_area": "Oncology",
+    "indication": "Breast cancer",
+    "listed_adverse_events": ["neutropenia", "nausea", "vomiting", "alopecia", "fatigue", "peripheral neuropathy", "febrile neutropenia"]
+  }
+}
