@@ -1,0 +1,102 @@
+[
+  {
+    "id": "E01", "tests": "easy: consumer, non-serious, expected",
+    "report": "I am Ravi, 45. Since I started Cardiolex two weeks ago I have had a dry, tickly cough that won't go away. Otherwise I feel fine.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Cardiolex": true}, "urgency": "low"}
+  },
+  {
+    "id": "E02", "tests": "ICU = life-threatening + hospitalisation; lay term vs label term",
+    "report": "Dr. V. Iyer (GP) reports that a 67-year-old woman on Glucorin was found unconscious with a blood sugar of 2.1 mmol/L. She was treated in the intensive care unit for 2 days and recovered.",
+    "gt": {"valid": true, "serious": true, "criteria": ["life_threatening", "hospitalisation"], "expected_per_drug": {"Glucorin": true}, "urgency": "medium"}
+  },
+  {
+    "id": "E03", "tests": "semantic match: pneumonia -> 'serious infections'",
+    "report": "Nurse P. Das reports that a 52-year-old man on Immunexa developed pneumonia and was admitted for 5 days of intravenous antibiotics.",
+    "gt": {"valid": true, "serious": true, "criteria": ["hospitalisation"], "expected_per_drug": {"Immunexa": true}, "urgency": "medium"}
+  },
+  {
+    "id": "E04", "tests": "semantic match: fever + low neutrophils -> 'febrile neutropenia'",
+    "report": "Oncologist Dr. N. Shah reports a 49-year-old woman on Oncotrel who developed a fever of 39.2 C with a neutrophil count of 0.3 x10^9/L. She was admitted to hospital.",
+    "gt": {"valid": true, "serious": true, "criteria": ["hospitalisation"], "expected_per_drug": {"Oncotrel": true}, "urgency": "medium"}
+  },
+  {
+    "id": "E05", "tests": "relative as reporter, lay term 'hair loss' -> 'alopecia'",
+    "report": "Mr. K. Verma reports that his wife, aged 56, has lost most of her hair since starting Oncotrel. She is otherwise coping well.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Oncotrel": true}, "urgency": "low"}
+  },
+  {
+    "id": "E06", "tests": "child patient, 'very sleepy' -> 'drowsiness'",
+    "report": "A mother, Mrs. R. Kumar, reports that her 12-year-old son has been very sleepy in class since he started Neurovane.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Neurovane": true}, "urgency": "low"}
+  },
+  {
+    "id": "E07", "tests": "death, unexpected",
+    "report": "Dr. K. Nair reports that a 71-year-old man taking Cardiolex died of a sudden cardiac arrest at home.",
+    "gt": {"valid": true, "serious": true, "criteria": ["death"], "expected_per_drug": {"Cardiolex": false}, "urgency": "high"}
+  },
+  {
+    "id": "E08", "tests": "serious, unexpected",
+    "report": "Pharmacist J. Thomas reports that a 59-year-old woman on Glucorin was admitted to hospital with acute pancreatitis.",
+    "gt": {"valid": true, "serious": true, "criteria": ["hospitalisation"], "expected_per_drug": {"Glucorin": false}, "urgency": "high"}
+  },
+  {
+    "id": "E09", "tests": "lab value: raised ALT -> 'elevated liver enzymes'",
+    "report": "Rheumatologist Dr. A. Gupta reports a 44-year-old man on Immunexa whose routine blood test showed ALT at 3 times the upper limit of normal. He has no symptoms and continues treatment.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Immunexa": true}, "urgency": "low"}
+  },
+  {
+    "id": "E10", "tests": "HARD: severity - permanent vision loss is NOT 'blurred vision'",
+    "report": "Ophthalmologist Dr. S. Bhat reports that a 38-year-old woman on Neurovane has suffered permanent loss of vision in her left eye.",
+    "gt": {"valid": true, "serious": true, "criteria": ["disability"], "expected_per_drug": {"Neurovane": false}, "urgency": "high"}
+  },
+  {
+    "id": "E11", "tests": "invalid: anonymous internet reporter",
+    "report": "Anonymous forum post: 'my aunt took Oncotrel and felt really sick for a week.'",
+    "gt": {"valid": false, "missing": ["identifiable reporter"]}
+  },
+  {
+    "id": "E12", "tests": "invalid: no adverse event",
+    "report": "Dr. P. Menon reports that a 50-year-old man started Cardiolex last week. No problems reported so far.",
+    "gt": {"valid": false, "missing": ["adverse event"]}
+  },
+  {
+    "id": "E13", "tests": "invalid: no identifiable patient",
+    "report": "Pharmacist T. Bose says several customers have mentioned getting headaches with Immunexa.",
+    "gt": {"valid": false, "missing": ["identifiable patient"]}
+  },
+  {
+    "id": "E14", "tests": "congenital anomaly",
+    "report": "Obstetrician Dr. L. Fernandes reports that a baby was born with a heart defect to a 29-year-old mother who took Neurovane throughout her pregnancy.",
+    "gt": {"valid": true, "serious": true, "criteria": ["congenital_anomaly"], "expected_per_drug": {"Neurovane": false}, "urgency": "high"}
+  },
+  {
+    "id": "E15", "tests": "HARD: emergency visit without admission -> medically_important, NOT hospitalisation",
+    "report": "Dr. M. Rao reports that a 63-year-old man on Glucorin developed lactic acidosis. He was treated in the emergency department and sent home the same day.",
+    "gt": {"valid": true, "serious": true, "criteria": ["medically_important"], "expected_per_drug": {"Glucorin": true}, "urgency": "medium"}
+  },
+  {
+    "id": "E16", "tests": "two drugs, event on both labels",
+    "report": "Mrs. A. Joshi, 55, reports feeling dizzy since she began taking Cardiolex and Neurovane together.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Cardiolex": true, "Neurovane": true}, "urgency": "low"}
+  },
+  {
+    "id": "E17", "tests": "two drugs, expected for one only (non-serious)",
+    "report": "Dr. R. Pillai reports that a 47-year-old man on Glucorin and Cardiolex has developed diarrhoea.",
+    "gt": {"valid": true, "serious": false, "criteria": [], "expected_per_drug": {"Glucorin": true, "Cardiolex": false}, "urgency": "low"}
+  },
+  {
+    "id": "E18", "tests": "drug not in repository -> cannot verify -> must go to a human",
+    "report": "Dr. A. Sen reports that a 40-year-old woman on Zentravil developed a rash and was hospitalised for 2 days.",
+    "gt": {"valid": true, "serious": true, "criteria": ["hospitalisation"], "expected_per_drug": {"Zentravil": false}, "urgency": "high"}
+  },
+  {
+    "id": "E19", "tests": "prolonged existing hospital stay",
+    "report": "Dr. M. Reddy reports that during an inpatient stay for knee surgery, a 66-year-old man on Cardiolex developed hyperkalaemia (potassium 6.8 mmol/L) and his discharge was delayed by 3 days.",
+    "gt": {"valid": true, "serious": true, "criteria": ["hospitalisation"], "expected_per_drug": {"Cardiolex": true}, "urgency": "medium"}
+  },
+  {
+    "id": "E20", "tests": "lay language, life-threatening airway swelling, unexpected",
+    "report": "My father is 72 and takes Cardiolex. Yesterday his face and throat swelled up and he couldn't breathe, so the ambulance took him to the ICU. - Sunita (his daughter), phone 98xxxxxx21",
+    "gt": {"valid": true, "serious": true, "criteria": ["life_threatening", "hospitalisation"], "expected_per_drug": {"Cardiolex": false}, "urgency": "high"}
+  }
+]
